@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9602
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hairdressingbeautytreatment.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9602")
+  (:iri-base "https://itonami.cloud/ns/hairdressing-beauty-treatment#")
+
+  (class :hairdressing-beauty-treatment/BookingIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:hairdressing-beauty-treatment/DomainGovernedArtifact])
+    (:primary-key :hairdressing-beauty-treatment/bookingId)
+    (:required [:hairdressing-beauty-treatment/bookingId :hairdressing-beauty-treatment/customerName :hairdressing-beauty-treatment/serviceCode :hairdressing-beauty-treatment/scheduledStart :hairdressing-beauty-treatment/scheduledEnd :hairdressing-beauty-treatment/status :hairdressing-beauty-treatment/estimatedCost])
+    (:invariant "A booking must have a valid serviceCode, a scheduledStart before scheduledEnd, and status must transition only through valid state paths (pe")
+    (:meaning "Defines the contract for booking intake validation and scheduling constraints."))
+
+  (class :hairdressing-beauty-treatment/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:hairdressing-beauty-treatment/DomainGovernedArtifact])
+    (:primary-key :hairdressing-beauty-treatment/assessmentId)
+    (:required [:hairdressing-beauty-treatment/assessmentId :hairdressing-beauty-treatment/jurisdictionCode :hairdressing-beauty-treatment/licenseStatus :hairdressing-beauty-treatment/lastReviewed :hairdressing-beauty-treatment/complianceScore :hairdressing-beauty-treatment/requiresInspection :hairdressing-beauty-treatment/operatorId])
+    (:invariant "No TreatmentPerformance may be created for a BookingIntake unless a linked AllergyScreening exists with riskLevel of 'low' or 'moderate', or")
+    (:meaning "Enforces pre-treatment safety screening as a mandatory gate before any treatment can proceed."))
+
+  (class :hairdressing-beauty-treatment/AllergyScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:hairdressing-beauty-treatment/DomainGovernedArtifact])
+    (:primary-key :hairdressing-beauty-treatment/screeningId)
+    (:required [:hairdressing-beauty-treatment/screeningId :hairdressing-beauty-treatment/customerRef :hairdressing-beauty-treatment/knownAllergens :hairdressing-beauty-treatment/patchTestRequired :hairdressing-beauty-treatment/screeningDate :hairdressing-beauty-treatment/riskLevel :hairdressing-beauty-treatment/bookingId])
+    (:invariant "A SalonOperator must have at least one linked JurisdictionAssessment with licenseStatus of 'valid' before any TreatmentPerformance can be re")
+    (:meaning "Guards that all treatments are performed only under a valid jurisdiction license."))
+
+  (class :hairdressing-beauty-treatment/TreatmentPerformance
+    (:extends [:kotoba/Resource])
+    (:implements [:hairdressing-beauty-treatment/DomainGovernedArtifact])
+    (:primary-key :hairdressing-beauty-treatment/performanceId)
+    (:required [:hairdressing-beauty-treatment/performanceId :hairdressing-beauty-treatment/bookingRef :hairdressing-beauty-treatment/durationMinutes :hairdressing-beauty-treatment/productsUsed :hairdressing-beauty-treatment/qualityRating :hairdressing-beauty-treatment/completedAt :hairdressing-beauty-treatment/followUpRequired :hairdressing-beauty-treatment/bookingId :hairdressing-beauty-treatment/operatorId :hairdressing-beauty-treatment/ledgerEntryId])
+    (:invariant "GovernanceLedger entries are append-only; once written, no property may be modified. Every TreatmentPerformance must have at least one linke")
+    (:meaning "Maintains an immutable, append-only audit trail of all governance decisions and safety interventions."))
+
+  (class :hairdressing-beauty-treatment/SalonOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:hairdressing-beauty-treatment/DomainGovernedArtifact])
+    (:primary-key :hairdressing-beauty-treatment/operatorId)
+    (:required [:hairdressing-beauty-treatment/operatorId :hairdressing-beauty-treatment/operatorName :hairdressing-beauty-treatment/licenseNumber :hairdressing-beauty-treatment/certifications :hairdressing-beauty-treatment/activeSince :hairdressing-beauty-treatment/isAvailable])
+    (:invariant "A SalonOperator with isAvailable set to true must have no expired JurisdictionAssessments and no unresolved governance escalations.")
+    (:meaning "Ensures operator availability is consistent with active bookings and jurisdiction compliance."))
+
+  (class :hairdressing-beauty-treatment/GovernanceLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:hairdressing-beauty-treatment/DomainGovernedArtifact])
+    (:primary-key :hairdressing-beauty-treatment/ledgerEntryId)
+    (:required [:hairdressing-beauty-treatment/ledgerEntryId :hairdressing-beauty-treatment/eventType :hairdressing-beauty-treatment/actorId :hairdressing-beauty-treatment/eventTimestamp :hairdressing-beauty-treatment/decisionRationale :hairdressing-beauty-treatment/isEscalated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit ledger entry recording governance decisions, safety interventions, and compliance events for the salon operation."))
+
+  (relation :hairdressing-beauty-treatment/bookingHasScreening
+    (:from :hairdressing-beauty-treatment/BookingIntake)
+    (:to :hairdressing-beauty-treatment/AllergyScreening)
+    (:foreign-key :hairdressing-beauty-treatment/bookingId))
+
+  (relation :hairdressing-beauty-treatment/bookingFulfillsPerformance
+    (:from :hairdressing-beauty-treatment/BookingIntake)
+    (:to :hairdressing-beauty-treatment/TreatmentPerformance)
+    (:foreign-key :hairdressing-beauty-treatment/bookingId))
+
+  (relation :hairdressing-beauty-treatment/operatorPerformsTreatment
+    (:from :hairdressing-beauty-treatment/SalonOperator)
+    (:to :hairdressing-beauty-treatment/TreatmentPerformance)
+    (:foreign-key :hairdressing-beauty-treatment/operatorId))
+
+  (relation :hairdressing-beauty-treatment/operatorCoveredByAssessment
+    (:from :hairdressing-beauty-treatment/SalonOperator)
+    (:to :hairdressing-beauty-treatment/JurisdictionAssessment)
+    (:foreign-key :hairdressing-beauty-treatment/operatorId))
+
+  (relation :hairdressing-beauty-treatment/governanceTracksEvent
+    (:from :hairdressing-beauty-treatment/GovernanceLedger)
+    (:to :hairdressing-beauty-treatment/TreatmentPerformance)
+    (:foreign-key :hairdressing-beauty-treatment/ledgerEntryId))
+
+  (action :hairdressing-beauty-treatment/confirm-booking-intake
+    (:target :hairdressing-beauty-treatment/BookingIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirms a pending booking, validates operator availability, and transitions the booking status to confirmed."))
+
+  (action :hairdressing-beauty-treatment/complete-allergy-screening
+    (:target :hairdressing-beauty-treatment/AllergyScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the completion of an allergy screening, updates the risk level, and flags whether a patch test is required."))
+
+  (action :hairdressing-beauty-treatment/record-treatment-outcome
+    (:target :hairdressing-beauty-treatment/TreatmentPerformance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs the final outcome of a treatment session including duration, products used, quality rating, and follow-up requirements."))
+
+  (action :hairdressing-beauty-treatment/renew-jurisdiction-assessment
+    (:target :hairdressing-beauty-treatment/JurisdictionAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a compliance review for a jurisdiction assessment, updating the last-reviewed timestamp and recalculating the compliance score."))
+
+  (action :hairdressing-beauty-treatment/log-governance-intervention
+    (:target :hairdressing-beauty-treatment/GovernanceLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new governance event to the audit ledger, recording the actor, rationale, and escalation status for safety or compliance interventions."))
+
+)

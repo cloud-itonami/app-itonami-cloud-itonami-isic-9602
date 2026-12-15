@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-960-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9602",
+  "ontologySha256": "f30287c3cf25f4ccb38bc44149fec4fad7709f47a6749f7bbed8db29f735a191",
+  "ontologyMetadataSha256": "e0490e90d632af5bd9aa7f65647da349c98d210565a100388cbfd1318fa173e4",
+  "sdkTreeSha256": "8324ed4513efb4e1fda73bf711ceb3d173e95afd3e5a1632fb743cb7dece549a",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4fb9fdf8734a5ddf658093adc778e6827e33e0331e3ba757c7a184b56a4154db"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "97cfa7b4d6bb409f1e0cff1ffd9c5665b25bc60fbb617c02b48382638d1b7253"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a8843e944fe794f3fb8cb3e1a59d1e287c031f07044215b3daf5ce20174eef06"
+    },
+    {
+      "path": "sdk/ontology/actions/completeAllergyScreening.ts",
+      "sha256": "af10b6348ef60b272cf87c89672b200753a1ea57255a81c5dde326d8a8267992"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmBookingIntake.ts",
+      "sha256": "dd00dd3595052e55e177638f09257f7ac645ed1f252c0e1cfa71576602a61425"
+    },
+    {
+      "path": "sdk/ontology/actions/logGovernanceIntervention.ts",
+      "sha256": "5a1ce076e79edf4de167c0b983791f3264146d58f52525119f82e1de7296e42d"
+    },
+    {
+      "path": "sdk/ontology/actions/recordTreatmentOutcome.ts",
+      "sha256": "7801c7d88717efd755ed7f7d29ae43b3e79bb4c4a0556e67c5c93d6cc96f62d8"
+    },
+    {
+      "path": "sdk/ontology/actions/renewJurisdictionAssessment.ts",
+      "sha256": "8d4d21287c1c7ef93005af36f2473b2627acfde8f9221bc79d1b914b272d7e2b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b332e835b9e9309e0e6c231d4494e5f9dc399f144a3b47237afec60bf4b7f8c9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "565350f6c8cc1317e01500fa2400c977bb2b33e26f6ed6cee10057e59a6ab9b9"
+    },
+    {
+      "path": "sdk/ontology/objects/AllergyScreening.ts",
+      "sha256": "19b213a84bb02a25e8083c82de4ef48d7388373751b03578fac30414292c39aa"
+    },
+    {
+      "path": "sdk/ontology/objects/BookingIntake.ts",
+      "sha256": "9abea4ceea47674329a64aca6636290e14140c5fe084b6755d3df4de776a043d"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceLedger.ts",
+      "sha256": "f87d4b3b1ca81f849c0d7cfb137395452084df9c63a6ba8d4da6c0162f4ff511"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "239ca5d3e7653b71567500a8a205ad431eb52d8a7cea2ab2504c82ce1d498e71"
+    },
+    {
+      "path": "sdk/ontology/objects/SalonOperator.ts",
+      "sha256": "121785e5bdd4fd12788c36af125e5fbaa568d9ac566cdd2c78697afab92bdbee"
+    },
+    {
+      "path": "sdk/ontology/objects/TreatmentPerformance.ts",
+      "sha256": "cd5110a59b093a54f3577dd1aecdc01aa32fd4b6f6cc43c067d86233768473de"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BookingIntake } from './BookingIntake.js';
+import type { Isic9602ConceptNode } from './Isic9602ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AllergyScreening {
+export namespace Isic9602CrosswalkEdge {
   export type PropertyKeys =
-    | 'bookingId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'customerRef'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'knownAllergens'
-    | 'patchTestRequired'
-    | 'riskLevel'
-    | 'screeningDate'
-    | 'screeningId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly booking: $SingleLinkAccessor<BookingIntake>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic9602ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookingId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookingId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +58,9 @@ export namespace AllergyScreening {
     /**
      *   property status: active
      *
-     *   display name: 'CustomerRef'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly customerRef: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace AllergyScreening {
     /**
      *   property status: active
      *
-     *   display name: 'KnownAllergens'
+     *   display name: 'MappingRelation'
      */
-    readonly knownAllergens: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PatchTestRequired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly patchTestRequired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningDate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly screeningDate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly screeningId: $PropType['string'];
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace AllergyScreening {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AllergyScreening, AllergyScreening.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9602CrosswalkEdge, Isic9602CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AllergyScreening.Props = keyof AllergyScreening.Props,
-  > = $Osdk.Instance<AllergyScreening, OPTIONS, K>;
+    K extends keyof Isic9602CrosswalkEdge.Props = keyof Isic9602CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic9602CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AllergyScreening.Props = keyof AllergyScreening.Props,
+    K extends keyof Isic9602CrosswalkEdge.Props = keyof Isic9602CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AllergyScreening extends $ObjectTypeDefinition {
+export interface Isic9602CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AllergyScreening';
-  primaryKeyApiName: 'screeningId';
+  apiName: 'Isic9602CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AllergyScreening.ObjectSet;
-    props: AllergyScreening.Props;
-    linksType: AllergyScreening.Links;
-    strictProps: AllergyScreening.StrictProps;
-    requiredProps: 'screeningId';
-    apiName: 'AllergyScreening';
-    description: 'A pre-treatment allergy and sensitivity screening record for a customer, documenting known reactions and product sensitivities.';
-    displayName: 'Allergy Screening';
+    objectSet: Isic9602CrosswalkEdge.ObjectSet;
+    props: Isic9602CrosswalkEdge.Props;
+    linksType: Isic9602CrosswalkEdge.Links;
+    strictProps: Isic9602CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic9602CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-9602 concepts to external registries.';
+    displayName: 'ISIC-9602 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface AllergyScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      booking: $ObjectMetadata.Link<BookingIntake, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic9602ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'screeningId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BookingId'
+       *   display name: 'CanonicalTargetId'
        */
-      bookingId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +193,9 @@ export interface AllergyScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CustomerRef'
+       *   display name: 'CrosswalkEdgeId'
        */
-      customerRef: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface AllergyScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KnownAllergens'
+       *   display name: 'MappingRelation'
        */
-      knownAllergens: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PatchTestRequired'
+       *   display name: 'OntologyVerificationState'
        */
-      patchTestRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningDate'
+       *   display name: 'TargetConceptCode'
        */
-      screeningDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningId'
+       *   display name: 'TargetSchemeCode'
        */
-      screeningId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface AllergyScreening extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AllergyScreening';
+    rid: 'ri.Isic9602CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'screeningId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AllergyScreening = {
+export const Isic9602CrosswalkEdge = {
   type: 'object',
-  apiName: 'AllergyScreening',
+  apiName: 'Isic9602CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'screeningId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AllergyScreening',
+    rid: 'ri.Isic9602CrosswalkEdge',
   },
-} satisfies AllergyScreening & { internalDoNotUseMetadata: { rid: string } } as AllergyScreening;
+} satisfies Isic9602CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic9602CrosswalkEdge;

@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SalonOperator } from './SalonOperator.js';
+import type { Isic9602SchemeEntry } from './Isic9602SchemeEntry.js';
+import type { Isic9602CrosswalkEdge } from './Isic9602CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace JurisdictionAssessment {
+export namespace Isic9602ConceptNode {
   export type PropertyKeys =
-    | 'assessmentId'
-    | 'complianceScore'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictionCode'
-    | 'lastReviewed'
-    | 'licenseStatus'
-    | 'operatorId'
-    | 'requiresInspection'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly operator: $SingleLinkAccessor<SalonOperator>;
+    readonly crosswalkEdges: Isic9602CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9602SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assessmentId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +91,33 @@ export namespace JurisdictionAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'HierarchyDepth'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastReviewed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastReviewed: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseStatus'
+     *   display name: 'ParentConceptCode'
      */
-    readonly licenseStatus: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresInspection'
+     *   display name: 'SchemeEntryId'
      */
-    readonly requiresInspection: $PropType['boolean'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace JurisdictionAssessment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<JurisdictionAssessment, JurisdictionAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9602ConceptNode, Isic9602ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof JurisdictionAssessment.Props = keyof JurisdictionAssessment.Props,
-  > = $Osdk.Instance<JurisdictionAssessment, OPTIONS, K>;
+    K extends keyof Isic9602ConceptNode.Props = keyof Isic9602ConceptNode.Props,
+  > = $Osdk.Instance<Isic9602ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof JurisdictionAssessment.Props = keyof JurisdictionAssessment.Props,
+    K extends keyof Isic9602ConceptNode.Props = keyof Isic9602ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface JurisdictionAssessment extends $ObjectTypeDefinition {
+export interface Isic9602ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'JurisdictionAssessment';
-  primaryKeyApiName: 'assessmentId';
+  apiName: 'Isic9602ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: JurisdictionAssessment.ObjectSet;
-    props: JurisdictionAssessment.Props;
-    linksType: JurisdictionAssessment.Links;
-    strictProps: JurisdictionAssessment.StrictProps;
-    requiredProps: 'assessmentId';
-    apiName: 'JurisdictionAssessment';
-    description: 'A regulatory compliance assessment for a salon operating within a specific jurisdiction, tracking licensing status and local requirements.';
-    displayName: 'Jurisdiction Assessment';
+    objectSet: Isic9602ConceptNode.ObjectSet;
+    props: Isic9602ConceptNode.Props;
+    linksType: Isic9602ConceptNode.Links;
+    strictProps: Isic9602ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic9602ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-9602 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +169,43 @@ export interface JurisdictionAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operator: $ObjectMetadata.Link<SalonOperator, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic9602CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic9602SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assessmentId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalLabel'
        */
-      assessmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +233,33 @@ export interface JurisdictionAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'HierarchyDepth'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastReviewed'
+       *   display name: 'OntologyVerificationState'
        */
-      lastReviewed: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseStatus'
+       *   display name: 'ParentConceptCode'
        */
-      licenseStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresInspection'
+       *   display name: 'SchemeEntryId'
        */
-      requiresInspection: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface JurisdictionAssessment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.JurisdictionAssessment';
+    rid: 'ri.Isic9602ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'assessmentId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const JurisdictionAssessment = {
+export const Isic9602ConceptNode = {
   type: 'object',
-  apiName: 'JurisdictionAssessment',
+  apiName: 'Isic9602ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assessmentId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.JurisdictionAssessment',
+    rid: 'ri.Isic9602ConceptNode',
   },
-} satisfies JurisdictionAssessment & { internalDoNotUseMetadata: { rid: string } } as JurisdictionAssessment;
+} satisfies Isic9602ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic9602ConceptNode;

@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BookingIntake } from './BookingIntake.js';
-import type { SalonOperator } from './SalonOperator.js';
-import type { GovernanceLedger } from './GovernanceLedger.js';
+import type { Isic9602ConceptNode } from './Isic9602ConceptNode.js';
+import type { Isic9602Receipt } from './Isic9602Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,62 +18,55 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TreatmentPerformance {
+export namespace Isic9602SchemeEntry {
   export type PropertyKeys =
-    | 'bookingId'
-    | 'bookingRef'
-    | 'completedAt'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
-    | 'durationMinutes'
     | 'egressPermitted'
     | 'executionMode'
-    | 'followUpRequired'
     | 'governanceStatus'
-    | 'ledgerEntryId'
-    | 'operatorId'
-    | 'performanceId'
-    | 'productsUsed'
-    | 'qualityRating'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly booking: $SingleLinkAccessor<BookingIntake>;
-    readonly governanceEntry: $SingleLinkAccessor<GovernanceLedger>;
-    readonly operator: $SingleLinkAccessor<SalonOperator>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic9602ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic9602Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookingId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly bookingId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BookingRef'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookingRef: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CodebookDigest'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DurationMinutes'
-     */
-    readonly durationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -88,45 +82,39 @@ export namespace TreatmentPerformance {
     /**
      *   property status: active
      *
-     *   display name: 'FollowUpRequired'
-     */
-    readonly followUpRequired: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerEntryId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PerformanceId'
+     *   display name: 'RevisionLabel'
      */
-    readonly performanceId: $PropType['string'];
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductsUsed'
+     *   display name: 'SchemeCode'
      */
-    readonly productsUsed: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QualityRating'
+     *   display name: 'SchemeEntryId'
      */
-    readonly qualityRating: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -142,35 +130,35 @@ export namespace TreatmentPerformance {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TreatmentPerformance, TreatmentPerformance.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9602SchemeEntry, Isic9602SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TreatmentPerformance.Props = keyof TreatmentPerformance.Props,
-  > = $Osdk.Instance<TreatmentPerformance, OPTIONS, K>;
+    K extends keyof Isic9602SchemeEntry.Props = keyof Isic9602SchemeEntry.Props,
+  > = $Osdk.Instance<Isic9602SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TreatmentPerformance.Props = keyof TreatmentPerformance.Props,
+    K extends keyof Isic9602SchemeEntry.Props = keyof Isic9602SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TreatmentPerformance extends $ObjectTypeDefinition {
+export interface Isic9602SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TreatmentPerformance';
-  primaryKeyApiName: 'performanceId';
+  apiName: 'Isic9602SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TreatmentPerformance.ObjectSet;
-    props: TreatmentPerformance.Props;
-    linksType: TreatmentPerformance.Links;
-    strictProps: TreatmentPerformance.StrictProps;
-    requiredProps: 'performanceId';
-    apiName: 'TreatmentPerformance';
-    description: 'A record of a completed treatment session, capturing outcomes, duration, products used, and quality metrics.';
-    displayName: 'Treatment Performance';
+    objectSet: Isic9602SchemeEntry.ObjectSet;
+    props: Isic9602SchemeEntry.Props;
+    linksType: Isic9602SchemeEntry.Links;
+    strictProps: Isic9602SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic9602SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-9602).';
+    displayName: 'ISIC-9602 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -178,50 +166,45 @@ export interface TreatmentPerformance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      booking: $ObjectMetadata.Link<BookingIntake, false>;
-      governanceEntry: $ObjectMetadata.Link<GovernanceLedger, false>;
-      operator: $ObjectMetadata.Link<SalonOperator, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic9602ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic9602Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'performanceId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BookingId'
+       *   display name: 'CanonicalParentScheme'
        */
-      bookingId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BookingRef'
+       *   display name: 'CanonicalTargetId'
        */
-      bookingRef: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CodebookDigest'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DurationMinutes'
-       */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,45 +220,39 @@ export interface TreatmentPerformance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FollowUpRequired'
-       */
-      followUpRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryId'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PerformanceId'
+       *   display name: 'RevisionLabel'
        */
-      performanceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductsUsed'
+       *   display name: 'SchemeCode'
        */
-      productsUsed: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualityRating'
+       *   display name: 'SchemeEntryId'
        */
-      qualityRating: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -289,21 +266,21 @@ export interface TreatmentPerformance extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TreatmentPerformance';
+    rid: 'ri.Isic9602SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'performanceId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TreatmentPerformance = {
+export const Isic9602SchemeEntry = {
   type: 'object',
-  apiName: 'TreatmentPerformance',
+  apiName: 'Isic9602SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'performanceId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TreatmentPerformance',
+    rid: 'ri.Isic9602SchemeEntry',
   },
-} satisfies TreatmentPerformance & { internalDoNotUseMetadata: { rid: string } } as TreatmentPerformance;
+} satisfies Isic9602SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic9602SchemeEntry;

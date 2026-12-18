@@ -8,13 +8,25 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace completeAllergyScreening {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bookingId: {
-      displayName: 'BookingId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -22,12 +34,6 @@ export namespace completeAllergyScreening {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    customerRef: {
-      displayName: 'CustomerRef';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,32 +53,32 @@ export namespace completeAllergyScreening {
       nullable: false;
       type: 'string';
     };
-    knownAllergens: {
-      displayName: 'KnownAllergens';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    patchTestRequired: {
-      displayName: 'PatchTestRequired';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    riskLevel: {
-      displayName: 'RiskLevel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    screeningDate: {
-      displayName: 'ScreeningDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    screeningId: {
-      displayName: 'ScreeningId';
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,14 +98,16 @@ export namespace completeAllergyScreening {
   };
 
   /**
-   * Records the completion of an allergy screening, updates the risk level, and flags whether a patch test is required.
+   * Confirm ISIC-9602 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly bookingId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly customerRef: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +115,15 @@ export namespace completeAllergyScreening {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly knownAllergens: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly patchTestRequired: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly riskLevel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly screeningDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly screeningId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace completeAllergyScreening {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records the completion of an allergy screening, updates the risk level, and flags whether a patch test is required.
+     * Confirm ISIC-9602 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: completeAllergyScreening.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<completeAllergyScreening.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records the completion of an allergy screening, updates the risk level, and flags whether a patch test is required.
+ * Confirm ISIC-9602 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [bookingId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} customerRef
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} knownAllergens
- * @param {ActionParam.PrimitiveType<"boolean">} patchTestRequired
- * @param {ActionParam.PrimitiveType<"string">} [riskLevel]
- * @param {ActionParam.PrimitiveType<"timestamp">} [screeningDate]
- * @param {ActionParam.PrimitiveType<"string">} screeningId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface completeAllergyScreening extends ActionDefinition<completeAllergyScreening.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'completeAllergyScreening';
-    description: 'Records the completion of an allergy screening, updates the risk level, and flags whether a patch test is required.';
-    displayName: 'Complete Allergy Screening';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISIC-9602 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      AllergyScreening: {
+      Isic9602SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: completeAllergyScreening.ParamsDefinition;
-    rid: 'ri.action.complete-allergy-screening';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'complete-allergy-screening';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: completeAllergyScreening.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'completeAllergyScreening';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'complete-allergy-screening';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const completeAllergyScreening: completeAllergyScreening = {
-  apiName: 'completeAllergyScreening',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'complete-allergy-screening',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

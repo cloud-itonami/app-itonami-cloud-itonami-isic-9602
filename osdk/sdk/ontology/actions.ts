@@ -1,5 +1,3 @@
-export { completeAllergyScreening } from './actions/completeAllergyScreening.js';
-export { confirmBookingIntake } from './actions/confirmBookingIntake.js';
-export { logGovernanceIntervention } from './actions/logGovernanceIntervention.js';
-export { recordTreatmentOutcome } from './actions/recordTreatmentOutcome.js';
-export { renewJurisdictionAssessment } from './actions/renewJurisdictionAssessment.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

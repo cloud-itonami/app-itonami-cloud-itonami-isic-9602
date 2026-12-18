@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TreatmentPerformance } from './TreatmentPerformance.js';
-import type { JurisdictionAssessment } from './JurisdictionAssessment.js';
+import type { Isic9602SchemeEntry } from './Isic9602SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SalonOperator {
+export namespace Isic9602Receipt {
   export type PropertyKeys =
-    | 'activeSince'
-    | 'certifications'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAvailable'
-    | 'licenseNumber'
-    | 'operatorId'
-    | 'operatorName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assessments: JurisdictionAssessment.ObjectSet;
-    readonly treatments: TreatmentPerformance.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9602SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveSince'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeSince: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Certifications'
-     */
-    readonly certifications: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +70,39 @@ export namespace SalonOperator {
     /**
      *   property status: active
      *
-     *   display name: 'IsAvailable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAvailable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseNumber'
+     *   display name: 'ReceiptId'
      */
-    readonly licenseNumber: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'RootCid'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace SalonOperator {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SalonOperator, SalonOperator.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9602Receipt, Isic9602Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SalonOperator.Props = keyof SalonOperator.Props,
-  > = $Osdk.Instance<SalonOperator, OPTIONS, K>;
+    K extends keyof Isic9602Receipt.Props = keyof Isic9602Receipt.Props,
+  > = $Osdk.Instance<Isic9602Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SalonOperator.Props = keyof SalonOperator.Props,
+    K extends keyof Isic9602Receipt.Props = keyof Isic9602Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SalonOperator extends $ObjectTypeDefinition {
+export interface Isic9602Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SalonOperator';
-  primaryKeyApiName: 'operatorId';
+  apiName: 'Isic9602Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SalonOperator.ObjectSet;
-    props: SalonOperator.Props;
-    linksType: SalonOperator.Links;
-    strictProps: SalonOperator.StrictProps;
-    requiredProps: 'operatorId';
-    apiName: 'SalonOperator';
-    description: 'A licensed salon operator entity responsible for performing treatments and maintaining compliance within their jurisdiction.';
-    displayName: 'Salon Operator';
+    objectSet: Isic9602Receipt.ObjectSet;
+    props: Isic9602Receipt.Props;
+    linksType: Isic9602Receipt.Links;
+    strictProps: Isic9602Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9602Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9602.';
+    displayName: 'ISIC-9602 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface SalonOperator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessments: $ObjectMetadata.Link<JurisdictionAssessment, true>;
-      treatments: $ObjectMetadata.Link<TreatmentPerformance, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic9602SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operatorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveSince'
+       *   display name: 'CanonicalTargetId'
        */
-      activeSince: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Certifications'
-       */
-      certifications: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +205,39 @@ export interface SalonOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAvailable'
+       *   display name: 'OntologyVerificationState'
        */
-      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseNumber'
+       *   display name: 'ReceiptId'
        */
-      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'RootCid'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface SalonOperator extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SalonOperator';
+    rid: 'ri.Isic9602Receipt';
     status: 'ACTIVE';
-    titleProperty: 'operatorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SalonOperator = {
+export const Isic9602Receipt = {
   type: 'object',
-  apiName: 'SalonOperator',
+  apiName: 'Isic9602Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operatorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SalonOperator',
+    rid: 'ri.Isic9602Receipt',
   },
-} satisfies SalonOperator & { internalDoNotUseMetadata: { rid: string } } as SalonOperator;
+} satisfies Isic9602Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9602Receipt;

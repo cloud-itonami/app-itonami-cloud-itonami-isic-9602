@@ -1,6 +1,6 @@
-export { AllergyScreening } from './objects/AllergyScreening.js';
-export { BookingIntake } from './objects/BookingIntake.js';
-export { GovernanceLedger } from './objects/GovernanceLedger.js';
-export { JurisdictionAssessment } from './objects/JurisdictionAssessment.js';
-export { SalonOperator } from './objects/SalonOperator.js';
-export { TreatmentPerformance } from './objects/TreatmentPerformance.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic9602ConceptNode } from './objects/Isic9602ConceptNode.js';
+export { Isic9602CrosswalkEdge } from './objects/Isic9602CrosswalkEdge.js';
+export { Isic9602Receipt } from './objects/Isic9602Receipt.js';
+export { Isic9602SchemeEntry } from './objects/Isic9602SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
